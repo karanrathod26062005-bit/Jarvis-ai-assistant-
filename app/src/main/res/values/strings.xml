@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Vayu AI</string>
+    <string name="tagline">Aapka Personal Hindi AI Companion</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_vayu">Vayu</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_actions">Actions</string>
+    <string name="privacy_badge">Encrypted Cloud Vault • Private to Karan Sir</string>
+    <string name="mic_permission_needed">Voice commands ke liye microphone permission zaroori hai, Karan Sir.</string>
+    <string name="mic_permission_grant">Allow Mic</string>
+    <string name="input_placeholder">Boliye ya likhiye, Karan Sir…</string>
+    <string name="status_ready">READY</string>
+    <string name="status_listening">LISTENING…</string>
+    <string name="status_thinking">THINKING…</string>
+    <string name="status_speaking">SPEAKING…</string>
+    <string name="empty_tasks_title">Koi pending kaam nahi hai</string>
+    <string name="empty_tasks_subtitle">Vayu se boliye: \"Yaad rakhna doodh lena hai\" ya + dabaiye.</string>
+    <string name="empty_memory_title">Memory Vault abhi khali hai</string>
+    <string name="empty_memory_subtitle">Vayu aapki pasand, aadatain aur baatein yahan yaad rakhega.</string>
+    <string name="empty_contacts_title">Koi contact save nahi hai</string>
+    <string name="empty_contacts_subtitle">Favorite contacts jodiye taaki call aur WhatsApp ek tap me ho.</string>
+</resources>

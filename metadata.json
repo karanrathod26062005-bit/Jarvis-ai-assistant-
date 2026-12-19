@@ -1,0 +1,6 @@
+{
+  "name": "Vayu AI",
+  "description": "Personal Hindi AI assistant for Karan Sir with natural voice, reminders, schedule, long-term memory, and smart actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

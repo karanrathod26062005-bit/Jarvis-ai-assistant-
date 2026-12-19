@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Preferences and personalization settings for the authenticated Vayu AI user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "preferredName": { "type": "string", "description": "How Vayu addresses the user (e.g. Karan Sir)." },
+        "languageMode": { "type": "string", "enum": ["HINGLISH", "HINDI", "ENGLISH"], "description": "Preferred conversation style." },
+        "autoSpeak": { "type": "boolean", "description": "Whether Vayu automatically reads replies aloud via TTS." },
+        "voiceEnabled": { "type": "boolean", "description": "Whether voice input controls are enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when profile was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when profile was last updated." }
+      },
+      "required": ["userId", "preferredName", "languageMode", "autoSpeak", "voiceEnabled", "createdAt", "updatedAt"]
+    },
+    "AssistantTask": {
+      "title": "AssistantTask",
+      "description": "A prioritized task, schedule item, or shopping reminder owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "title": { "type": "string", "description": "Task or reminder title." },
+        "notes": { "type": "string", "description": "Optional additional details." },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"], "description": "Priority level." },
+        "category": { "type": "string", "enum": ["SHOPPING", "WORK", "PERSONAL", "MEETING", "HEALTH"], "description": "Task category." },
+        "dueLabel": { "type": "string", "description": "Optional human-readable schedule label (e.g. Aaj 6 PM)." },
+        "completed": { "type": "boolean", "description": "Completion state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["userId", "title", "priority", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "MemoryEntry": {
+      "title": "MemoryEntry",
+      "description": "A long-term fact, preference, habit, or note remembered by Vayu AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "content": { "type": "string", "description": "Remembered fact, habit, or note." },
+        "category": { "type": "string", "enum": ["PREFERENCE", "HABIT", "FACT", "REMINDER_NOTE", "CONTACT_NOTE"], "description": "Memory category." },
+        "source": { "type": "string", "enum": ["VOICE", "CHAT", "MANUAL"], "description": "How the memory was captured." },
+        "pinned": { "type": "boolean", "description": "Whether this memory is always prioritized in context." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["userId", "content", "category", "source", "pinned", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A conversation turn between the user and Vayu AI with optional action metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT"], "description": "Speaker role." },
+        "text": { "type": "string", "description": "Message text." },
+        "actionType": { "type": "string", "enum": ["NONE", "YOUTUBE", "WHATSAPP", "CALL", "SMS", "EMAIL", "CALENDAR", "ALARM", "TIMER"], "description": "Optional triggered quick action type." },
+        "actionTarget": { "type": "string", "description": "Optional target such as phone, email, or search query." },
+        "actionPayload": { "type": "string", "description": "Optional draft message body or metadata." },
+        "actionTitle": { "type": "string", "description": "Optional display label for the action card." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["userId", "role", "text", "createdAt", "updatedAt"]
+    },
+    "TrustedContact": {
+      "title": "TrustedContact",
+      "description": "Saved contact shortcut for voice calling, WhatsApp, SMS, and email drafting.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "name": { "type": "string", "description": "Contact display name." },
+        "relation": { "type": "string", "description": "Optional relationship tag (e.g. Mom, Boss)." },
+        "phone": { "type": "string", "description": "Optional phone number." },
+        "email": { "type": "string", "description": "Optional email address." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["userId", "name", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user Vayu AI profile and voice/language preferences."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AssistantTask" },
+      "description": "Prioritized schedule items, tasks, and shopping reminders."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryEntry" },
+      "description": "Long-term personal memories and learned habits."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Conversation history with Vayu AI."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/TrustedContact" },
+      "description": "Quick-action contact directory for calls, WhatsApp, SMS, and email drafts."
+    }
+  }
+}
